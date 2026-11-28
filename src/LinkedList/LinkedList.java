@@ -23,4 +23,12 @@ public class LinkedList{
             size++;
         }
     }
+    public void display(){
+        Node temp=head;
+        while(temp!=null){
+            System.out.println(temp.val+"->");
+            temp=temp.next;
+        }
+        System.out.println(".");
+    }
 }
