@@ -23,6 +23,21 @@ public class LinkedList{
             size++;
         }
     }
+
+    public void addlast(int item){
+        if(size==0){
+            addfirst(item);
+
+        }
+        else{
+            Node nn=new Node ();
+            nn.val=item;
+            tail.next=nn;
+            tail=nn;
+            size++;
+        }
+        
+    }
     public void display(){
         Node temp=head;
         while(temp!=null){
@@ -31,4 +46,6 @@ public class LinkedList{
         }
         System.out.println(".");
     }
+
+    
 }
