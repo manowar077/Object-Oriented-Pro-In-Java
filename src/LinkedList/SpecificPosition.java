@@ -69,6 +69,22 @@ class LinkedList {
         temp.next = newNode;
     }
 
+    private Node getNode(int k) throws Exception {
+
+        if (!(k >= 0)) {
+            throw new Exception("Index out of range");
+        }
+
+        Node temp = head;
+
+        for (int i = 0; i < k; i++) {
+            temp = temp.next;
+        }
+
+        return temp;
+    }
+
+
     // Display linked list
     void display() {
         Node temp = head;
