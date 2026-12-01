@@ -7,6 +7,6 @@ public class client {
         l.addfirst(20);
         l.addfirst(30);
         l.display();
-        l.addlast();
+        l.addlast(39);
     }
 }
