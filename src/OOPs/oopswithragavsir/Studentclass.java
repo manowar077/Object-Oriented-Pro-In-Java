@@ -6,6 +6,13 @@ public class Studentclass {
         int rollno;
         double percent;
 
+        public int getRollno(){
+            return rollno;
+        }
+        public void setRollno(int x){
+            rollno=x;
+        }
+
     }
     public static void fun(Students x){
         IO.println(x.name);
@@ -18,5 +25,6 @@ public class Studentclass {
       x.percent=9.2;
       fun(x);
         IO.println(x.name);
+        IO.println(x.getRollno());
     }
 }
