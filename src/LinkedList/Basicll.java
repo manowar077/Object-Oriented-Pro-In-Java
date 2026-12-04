@@ -5,11 +5,24 @@ public class Basicll {
     public static class Node{
         int data;
         Node next;
+        Node(int data){
+            this.data=data;
+        }
 
     }
     static void main() {
-        Node x=new Node();
-        IO.println(x);
-        IO.println(x.next);
+      Node a=new Node(5);
+      Node b=new Node(3);
+      Node c=new Node(4);
+      Node d=new Node(9);
+      Node e=new Node(8);
+      Node f=new Node(16);
+
+      a.next=b;
+      b.next=c;
+      c.next=d;
+      d.next=e;
+      e.next=f;
+        IO.println(a.next);
     }
 }
