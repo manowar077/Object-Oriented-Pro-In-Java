@@ -23,6 +23,11 @@ public class Basicll {
       c.next=d;
       d.next=e;
       e.next=f;
-        IO.println(a.next);
+      Node temp=a;
+
+      while(temp!=null){
+          IO.println(temp.data+" ");
+          temp=temp.next;
+      }
     }
 }
