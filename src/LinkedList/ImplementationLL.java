@@ -1,36 +1,49 @@
+
 package LinkedList;
 
 public class ImplementationLL {
-    public static class Node{
+
+    public static class Node {
         public Node next;
         int data;
-        int Node;
 
-        Node(int data){
-            this.data=data;
+        Node(int data) {
+            this.data = data;
         }
     }
-    public static class linkedlist{
-        Node head=null;
-        Node tail=null;
-        void insertAtEnd(int val){
-            Node temp=new Node(val);
-            if(head==null){
-                head=temp;
-                tail=temp;
+
+    public static class linkedlist {
+        Node head = null;
+        Node tail = null;
+
+        void insertAtEnd(int val) {
+            Node temp = new Node(val);
+
+            if (head == null) {
+                head = temp;
+            } else {
+                tail.next = temp;
             }
-            else{
-                tail.next=temp;
-                tail=temp;
-            }
+
+            tail = temp;
         }
 
+        void display(Node head) {
+            while (head != null) {
+                IO.println(head.data + " ");
+                head = head.next;
+            }
+        }
     }
 
     static void main() {
-        linkedlist list =new linkedlist();
-        list.add(10);
-        list.add(20);
-        list.add(30);
+        ImplementationLL.linkedlist list =
+                new ImplementationLL.linkedlist();
+
+        list.insertAtEnd(10);
+        list.insertAtEnd(20);
+        list.insertAtEnd(30);
+
+        list.display(list.head);
     }
 }
