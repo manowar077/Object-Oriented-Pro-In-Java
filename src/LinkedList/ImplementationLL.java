@@ -2,6 +2,7 @@ package LinkedList;
 
 public class ImplementationLL {
     public static class Node{
+        public Node next;
         int data;
         int Node;
 
@@ -10,6 +11,19 @@ public class ImplementationLL {
         }
     }
     public static class linkedlist{
+        Node head=null;
+        Node tail=null;
+        void insertAtEnd(int val){
+            Node temp=new Node(val);
+            if(head==null){
+                head=temp;
+                tail=temp;
+            }
+            else{
+                tail.next=temp;
+                tail=temp;
+            }
+        }
 
     }
 
