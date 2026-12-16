@@ -27,6 +27,16 @@ public class ImplementationLL {
 
             tail = temp;
         }
+        void insertAtBigen(int val){
+            Node temp=new Node(val);
+            if(head==null){
+                head=tail=temp;
+            }
+            else{
+                temp.next=head;
+                head=temp;
+            }
+        }
 
         void display(Node head) {
             while (head != null) {
@@ -43,6 +53,7 @@ public class ImplementationLL {
         list.insertAtEnd(10);
         list.insertAtEnd(20);
         list.insertAtEnd(30);
+        list.insertAtBigen(40);
 
         list.display(list.head);
     }
