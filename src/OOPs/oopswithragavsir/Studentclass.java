@@ -14,8 +14,8 @@ public class Studentclass {
         }
 
     }
-    public static void fun(Students x){
-        IO.println(x.name);
+    public static void fun(String y){
+        IO.println(y);
         return ;
     }
     static void main() {
@@ -23,7 +23,8 @@ public class Studentclass {
       x.name="Manowar Alam";
       x.rollno=23;
       x.percent=9.2;
-      fun(x);
+      String y="Amit killor";
+      fun(y);
         IO.println(x.name);
         IO.println(x.getRollno());
     }
