@@ -2,6 +2,8 @@ package OOPs.constructor;
 
 public class  constructorDemo {
     static void main() {
+        car car=new car();
+
         car car1 = new car("tmc","white",120);// creation of object
 //        car1.speed=100;   //instance variable
 //        car1.brand= "Tata";
@@ -31,9 +33,13 @@ class car {
         this.color=colcr;
         this.speed=speed;
     }
+    public car() {};
+    public car(String brand) {
+        this(brand, "green", 74);
+    }
     public void drive(){
 
-        IO.println(brand + " is driving at " + speed);
+        IO.println(brand + " is driving at " +speed+ "color of cr is "+color);
     }
 
     //Getter and seter
