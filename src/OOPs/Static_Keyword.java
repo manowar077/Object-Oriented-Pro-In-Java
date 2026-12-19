@@ -7,7 +7,7 @@ public class Static_Keyword {
 
       Student.college="IIT Dhanbad";
 
-        IO.println(s1.name+ ","+s1.age+","+s1.rollno+","+s1.college);
+        IO.println(s1.name+ ","+s1.age+","+s1.rollno+","+Student.college);
     }
 }
 class Student{
@@ -20,6 +20,11 @@ class Student{
         this.name=name;
         this.age=age;
         this.rollno=rollno;
+    }
+
+    //static block
+    static{
+        college="IIT Dholakpur";
     }
 
 
