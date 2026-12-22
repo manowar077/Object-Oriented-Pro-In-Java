@@ -81,19 +81,14 @@ public class RemoveCycle {
 
         // Step 2: Find cycle starting point
         Node slow = head;
-        Node prev = null;
 
-        while (slow != fast) {
+        while (slow.next != fast.next) {
             slow = slow.next;
-            prev = fast;
             fast = fast.next;
         }
 
         // Step 3: Remove cycle
-        prev.next = null;
-
-        // Update tail
-        tail = prev;
+        fast.next = null;
 
         System.out.println("Cycle removed successfully");
     }
