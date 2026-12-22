@@ -8,8 +8,11 @@ public class final_keyword {
 
     }
 }
+
+//why main is static in java
+//In Java, the main() method is static because JVM needs to call the main method without creating an object of the class.
 class Random{
-    final double Pi=3.14;
+   static  final double Pi=3.14;
     final double li;
 
     Random(){
