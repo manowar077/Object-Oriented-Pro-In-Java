@@ -69,13 +69,34 @@ public class RemoveCycle {
         return null;
     }
     //removal cycle
-    public void RemovalCycle(){
-        Node meet=hasCycle();
-        if(meet==null){
+    public void RemovalCycle() {
+
+        // Step 1: Detect cycle
+        Node fast = hasCycle();
+
+        if (fast == null) {
+            System.out.println("Cycle does not exist");
             return;
         }
-    }
 
+        // Step 2: Find cycle starting point
+        Node slow = head;
+        Node prev = null;
+
+        while (slow != fast) {
+            slow = slow.next;
+            prev = fast;
+            fast = fast.next;
+        }
+
+        // Step 3: Remove cycle
+        prev.next = null;
+
+        // Update tail
+        tail = prev;
+
+        System.out.println("Cycle removed successfully");
+    }
     // Display (Safe from infinite loop)
     public void Display() {
         Node temp = head;
@@ -103,6 +124,12 @@ public class RemoveCycle {
 
         cl.CreateCycle();
 
-        System.out.println("Cycle detected: " + cl.hasCycle());
+        System.out.println("Cycle detected: " + (cl.hasCycle() != null));
+
+        cl.RemovalCycle();
+
+        System.out.println("Cycle detected: " + (cl.hasCycle() != null));
+
+        cl.Display();
     }
 }
