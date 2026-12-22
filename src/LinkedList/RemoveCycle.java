@@ -1,74 +1,108 @@
 package LinkedList;
-
 public class RemoveCycle {
 
-    class Node {
+    public class Node {
         int data;
         Node next;
 
-        Node(int data) {
+        public Node(int data) {
             this.data = data;
         }
     }
 
-    Node tail = null;
+    private Node head;
+    private int size;
+    private Node tail;
 
     // Add First
-    public void addFirst(int data) {
-        Node newNode = new Node(data);
+    public void addfirst(int item) {
+        Node nn = new Node(item);
 
-        if (tail == null) {
-            tail = newNode;
-            tail.next = tail;
-            return;
+        if (size == 0) {
+            head = tail = nn;
+        } else {
+            nn.next = head;
+            head = nn;
         }
 
-        newNode.next = tail.next;
-        tail.next = newNode;
+        size++;
     }
 
     // Add Last
-    public void addLast(int data) {
-        Node newNode = new Node(data);
+    public void addlast(int item) {
+        Node nn = new Node(item);
 
-        if (tail == null) {
-            tail = newNode;
-            tail.next = tail;
-            return;
+        if (size == 0) {
+            head = tail = nn;
+        } else {
+            tail.next = nn;
+            tail = nn;
         }
 
-        newNode.next = tail.next;
-        tail.next = newNode;
-        tail = newNode;
+        size++;
     }
 
-    // Display
-    public void display() {
-        if (tail == null) {
-            System.out.println("List is empty");
+    // Create Cycle
+    public void CreateCycle() {
+        if (head == null || head.next == null) {
             return;
         }
 
-        Node temp = tail.next;
+        tail.next = head.next;
+    }
 
-        do {
-            System.out.print(temp.data + " -> ");
+    // Detect Cycle
+    public Node hasCycle() {
+        Node fast = head;
+        Node slow = head;
+
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+
+
+            if (slow == fast) {
+                return slow;
+            }
+        }
+
+        return null;
+    }
+    //removal cycle
+    public void RemovalCycle(){
+        Node meet=hasCycle();
+        if(meet==null){
+            return;
+        }
+    }
+
+    // Display (Safe from infinite loop)
+    public void Display() {
+        Node temp = head;
+
+        for (int i = 0; i < size && temp != null; i++) {
+            System.out.print(temp.data + " --> ");
             temp = temp.next;
-        } while (temp != tail.next);
+        }
 
-        System.out.println("(Back to Head)");
+        System.out.println(".");
     }
 
-    static void main() {
-        RemoveCycle cl= new RemoveCycle();
-        cl.addLast(10);
-        cl.addLast(20);
-        cl.addLast(30);
-        cl.addLast(40);
-        cl.addLast(50);
-        cl.addLast(60);
-        cl.addLast(70);
-        cl.addLast(80);
-        cl.display();
+    public static void main(String[] args) {
+
+        RemoveCycle cl = new RemoveCycle();
+
+        cl.addlast(1);
+        cl.addlast(2);
+        cl.addlast(3);
+        cl.addlast(4);
+        cl.addlast(5);
+        cl.addlast(6);
+        cl.addlast(7);
+        cl.addlast(8);
+
+        cl.CreateCycle();
+
+        System.out.println("Cycle detected: " + cl.hasCycle());
     }
 }
